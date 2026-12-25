@@ -5,7 +5,6 @@ local ADDON, ns = ...
 local G = _G
 local env = {}
 ns.env = env
-ns.stats = { badEvents = {}, secretDropped = 0, syncs = 0, senders = {} }
 
 local scriptVars = { this = true, event = true }
 for i = 1, 11 do scriptVars["arg" .. i] = true end
@@ -65,17 +64,13 @@ local function wrapScript(name, fn)
 		return function(self, ev, ...)
 			if ev and ev:find("^CHAT_MSG") then
 				-- texte illisible (valeur secrete) : on ignore l'evenement
-				if issecret((...)) then ns.stats.secretDropped = ns.stats.secretDropped + 1 return end
+				if issecret((...)) then return end
 				if ev == "CHAT_MSG_ADDON" then
 					local prefix, text, channel, sender = ...
 					if issecret(sender) then return end
 					sender = sender and sender:match("^[^%-]+") or sender
 					me = me or G.UnitName("player")
 					if sender == me then return end -- deja traite localement
-					if prefix == "BigWigs" then
-						ns.stats.syncs = ns.stats.syncs + 1
-						ns.stats.senders[sender] = (ns.stats.senders[sender] or 0) + 1
-					end
 					return run(fn, self, ev, prefix, text, channel, sender)
 				end
 			end
@@ -129,8 +124,7 @@ local function patch(f)
 	local reg = f.RegisterEvent
 	if reg then
 		f.RegisterEvent = function(self, ev)
-			local ok = pcall(reg, self, ev)
-			if not ok then ns.stats.badEvents[ev] = true end
+			pcall(reg, self, ev) -- certains evenements 1.12 n'existent pas sur ce client
 		end
 	end
 	local unreg = f.UnregisterEvent
@@ -369,24 +363,3 @@ setmetatable(env, {
 		if scriptVars[k] then rawset(t, k, v) else G[k] = v end
 	end,
 })
-
--- ---------------------------------------------------------------- etat
-G.SLASH_BWFOREVER1 = "/bwforever"
-G.SlashCmdList.BWFOREVER = function(cmd)
-	local s, out = ns.stats, G.DEFAULT_CHAT_FRAME
-	local BW = G.BigWigs
-	if not BW then out:AddMessage("BigWigs Forever : le coeur de l'addon ne s'est pas charge (voir les erreurs Lua).") return end
-	if cmd and cmd:lower():match("test") then
-		-- barre locale de 10 s, sans etre en raid ni chef
-		if not BW:IsActive() then BW:ToggleActive(true) end
-		G.BigWigsPulltimer:BigWigs_Pulltimer(10, G.UnitName("player"))
-		return
-	end
-	out:AddMessage("BigWigs actif : " .. (BW:IsActive() and "oui" or "non (normal hors raid ; /bwforever test l'active)"))
-	out:AddMessage("|cffffd100BigWigs Forever|r - synchros recues des autres joueurs : " .. s.syncs)
-	for n, c in pairs(s.senders) do out:AddMessage("   " .. n .. " : " .. c) end
-	out:AddMessage("messages illisibles (proteges par le client) ignores : " .. s.secretDropped)
-	local n = 0
-	for _ in pairs(s.badEvents) do n = n + 1 end
-	out:AddMessage("evenements 1.12 absents de ce client : " .. n)
-end

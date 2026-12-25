@@ -28,12 +28,8 @@ NE MARCHE PLUS
   alertes liees a tes propres lancements (SpellStatus), SuperWoW.
 
 A VERIFIER EN JEU
-  0. Seul, hors raid : /bwforever test doit afficher une barre de 10 secondes.
-     (/pull demande d'etre chef ou assistant de raid ; hors raid BigWigs est
-     desactive par defaut, comme en 1.12.)
   1. Clic droit sur l'icone de la minicarte (ou /bw) : le menu s'ouvre-t-il ?
   2. Menu > Edit Layout : place les barres et les messages.
-  3. En raid avec d'autres joueurs en 1.12, apres un combat : tape /bwforever
-     Si "synchros recues" est superieur a 0, leurs detections arrivent chez toi.
-     Si c'est 0 alors qu'ils ont BigWigs, envoie-moi le resultat.
+  3. En raid avec d'autres joueurs en 1.12 : leurs detections (synchros)
+     arrivent-elles chez toi pendant un combat ?
   4. Erreur Lua : envoie-moi une capture avec le texte complet.
