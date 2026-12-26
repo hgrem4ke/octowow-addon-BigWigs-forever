@@ -35,6 +35,10 @@ env.string = setmetatable({ gfind = G.string.gmatch }, { __index = G.string })
 env.math = setmetatable({ mod = math.fmod }, { __index = G.math })
 env.mod = math.fmod
 env.getn = function(t) return #t end
+-- LootSlotIsItem n'existe plus sur ce client (Enum.LootSlotType.Item = 1).
+env.LootSlotIsItem = G.LootSlotIsItem or function(slot)
+	return G.GetLootSlotType(slot) == ((G.Enum and G.Enum.LootSlotType and G.Enum.LootSlotType.Item) or 1)
+end
 env.gcinfo = G.gcinfo or function() return collectgarbage("count") end
 
 -- ---------------------------------------------------------------- evenements
@@ -251,8 +255,10 @@ for _, n in ipairs({ "TargetByName", "TargetUnit", "TargetLastTarget", "ClearTar
 end
 
 local function safe(fn) return function(...) if fn then local ok, a, b = pcall(fn, ...) if ok then return a, b end end end end
-env.SetRaidTarget = safe(G.SetRaidTarget)
-env.SetRaidTargetIcon = safe(G.SetRaidTargetIcon or G.SetRaidTarget)
+-- Raid marks are refused to addons on this client: calling SetRaidTarget raises the
+-- "blocked from an action" popup, which pcall does not prevent.
+env.SetRaidTarget = function() end
+env.SetRaidTargetIcon = env.SetRaidTarget
 env.GetRaidTargetIndex = function(u) local ok, v = pcall(G.GetRaidTargetIndex, u) if ok then return clean(v) end end
 env.SendChatMessage = safe(G.SendChatMessage or (G.C_ChatInfo and G.C_ChatInfo.SendChatMessage))
 env.DoEmote = safe(G.DoEmote)

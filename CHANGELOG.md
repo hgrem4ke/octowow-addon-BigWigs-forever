@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-26 — Raid marks, loot and tooltip fixes
+
+### Fixed
+- "BigWigs has been blocked from an action" popup: the client refuses `SetRaidTarget` to addons, so BigWigs no longer places or removes raid marks. Mark targets by hand.
+- Error caused by the missing `LootSlotIsItem` function.
+- Error from the scanning tooltip of Gratuity-2.0, which cannot own itself on this client.
+
 ## 2026-12-25 — Diagnostic code removed
 
 - Removed the `/bwforever` command (status report and `test` bar) that was added during the port.

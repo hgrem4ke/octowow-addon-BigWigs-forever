@@ -48,7 +48,7 @@ function lib:CreateTooltip()
 	local tt = CreateFrame("GameTooltip")
 
 	self.vars.tooltip = tt
-	tt:SetOwner(tt, "ANCHOR_NONE")
+	tt:SetOwner(WorldFrame, "ANCHOR_NONE") -- Forever : une infobulle ne peut pas s'appartenir
 --	tooltip:SetParent()
 
 	self.vars.Llines, self.vars.Rlines = {}, {}
@@ -65,8 +65,8 @@ end
 function lib:Erase()
 	self.vars.tooltip:ClearLines() -- Ensures tooltip's NumLines is reset
 	for i=1,30 do self.vars.Rlines[i]:SetText() end -- Clear text from right side (ClearLines only hides them)
-	if not self.vars.tooltip:IsOwned(self.vars.tooltip) then self.vars.tooltip:SetOwner(self.vars.tooltip, "ANCHOR_NONE") end
-	self:assert(self.vars.tooltip:IsOwned(self.vars.tooltip), "Gratuity's tooltip is not scanable")
+	if not self.vars.tooltip:IsOwned(WorldFrame) then self.vars.tooltip:SetOwner(WorldFrame, "ANCHOR_NONE") end
+	self:assert(self.vars.tooltip:IsOwned(WorldFrame), "Gratuity's tooltip is not scanable")
 end
 
 
