@@ -1,0 +1,27 @@
+## Interface: 16001
+## AllowLoadGameType: camelot
+## Title: BigWigs [|cffeda55fOctoWoW|r]
+## Notes: Boss des raids OctoWoW.
+## Dependencies: BigWigs, BigWigs_Core, BigWigs_Plugins
+## Version: 0.3.1
+## SavedVariables: BigWigsOctoWoWLog
+## IconTexture: Interface\AddOns\BigWigs\Media\Icons\minimap_legacy.tga
+## X-Category: Raid
+## X-BigWigs-LoadOn-InstanceId: 249, 309, 409, 469, 509, 531, 532, 533, 807, 814, 819
+## X-BigWigs-Minimum: 433
+
+Core.lua
+Engine.lua
+Recorder.lua
+
+Raids\MoltenCore.lua
+Raids\Onyxia.lua
+Raids\BlackwingLair.lua
+Raids\ZulGurub.lua
+Raids\RuinsAQ.lua
+Raids\TempleAQ.lua
+Raids\Naxxramas.lua
+Raids\Karazhan.lua
+Raids\KarazhanUpper.lua
+Raids\EmeraldSanctum.lua
+Raids\TimbermawHold.lua

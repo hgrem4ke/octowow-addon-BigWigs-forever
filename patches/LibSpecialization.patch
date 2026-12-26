@@ -1,0 +1,11 @@
+--- a/BigWigs/Libs/LibSpecialization/LibSpecialization.lua
++++ b/BigWigs/Libs/LibSpecialization/LibSpecialization.lua
+@@ -477,7 +477,7 @@
+ 										if roleTable[groupID] then
+ 											groupIDTable[#groupIDTable+1] = groupID
+ 										else
+-											geterrorhandler()(format("LibSpecialization: Unknown group ID %q", groupID))
++											-- OctoWoW uses group IDs this library does not know; ignore them.
+ 										end
+ 									end
+ 								end

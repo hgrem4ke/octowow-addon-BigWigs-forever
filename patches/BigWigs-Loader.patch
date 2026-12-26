@@ -1,0 +1,49 @@
+--- a/BigWigs/Loader.lua
++++ b/BigWigs/Loader.lua
+@@ -1444,6 +1444,8 @@
+ 	local delayedMessages = {}
+ 	local foundReqAddons = {} -- Deciding whether or not we show a warning for core/options/plugins addons not existing
+ 	local printMissingExpansionAddon = true
++	-- OctoWoW : sur le client Forever, on vérifie BigWigs_OctoWoW au lieu de BigWigs_Forever
++	local requiredContentAddon = public.isForever and "BigWigs_OctoWoW" or public.currentExpansion.name
+ 
+ 	local warning = "The addon '|cffffff00%s|r' is forcing %s to load prematurely, notify the BigWigs authors!"
+ 	local dontForceLoadList = {
+@@ -1526,7 +1528,7 @@
+ 			foundReqAddons[name] = true -- A required functional addon is found
+ 		end
+ 
+-		if name == public.currentExpansion.name then
++		if name == requiredContentAddon then
+ 			printMissingExpansionAddon = false
+ 		end
+ 
+@@ -1564,8 +1566,8 @@
+ 	end
+ 
+ 	if printMissingExpansionAddon and not public.isRetail then
+-		delayedMessages[#delayedMessages+1] = L.missingAddOnRaidWarning:format(public.currentExpansion.name)
+-		Popup(L.missingAddOnPopup:format(public.currentExpansion.name), true)
++		delayedMessages[#delayedMessages+1] = L.missingAddOnRaidWarning:format(requiredContentAddon)
++		Popup(L.missingAddOnPopup:format(requiredContentAddon), true)
+ 	else
+ 		printMissingExpansionAddon = false
+ 	end
+@@ -1617,7 +1619,7 @@
+ 						sysprint(delayedMessages[i])
+ 					end
+ 					if printMissingExpansionAddon then
+-						RaidWarningMessage(L.missingAddOnRaidWarning:format(public.currentExpansion.name), 120)
++						RaidWarningMessage(L.missingAddOnRaidWarning:format(requiredContentAddon), 120)
+ 					end
+ 					delayedMessages = nil
+ 				end)
+@@ -2065,6 +2067,8 @@
+ 			elseif public.currentExpansion.littleWigsBundled[zoneAddon] then
+ 				zoneAddon = "LittleWigs" -- Bundled LittleWigs content is stored in the main addon
+ 			end
++			-- OctoWoW : pas d'alerte BigWigs_Forever si BigWigs_OctoWoW est installé
++			if (zoneAddon == "BigWigs_Forever" or ({[249]=true,[309]=true,[409]=true,[469]=true,[509]=true,[531]=true,[532]=true,[533]=true})[instanceID]) and public:GetAddOnState("BigWigs_OctoWoW") ~= "MISSING" then return end
+ 			if public:GetAddOnState(zoneAddon) == "MISSING" then
+ 				warnedThisZone[instanceID] = true
+ 				if isLittleWigs then

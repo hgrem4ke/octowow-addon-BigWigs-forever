@@ -1,9 +1,54 @@
 <!-- export-addons-octowow -->
 # BigWigs — OctoWoW Forever
 
-Boss alerts and timer bars. This is the 1.12 version of BigWigs (Pepo fork) ported to the modern OctoWoW Forever client.
+Boss alerts and timer bars for the OctoWoW raids on the modern Forever client (interface 16001).
 
-Target client: OctoWoW Forever (interface 16001).
+## Two versions: install only one
+
+| Folder | What it is | Needs |
+| --- | --- | --- |
+| **`BigWigs_OctoWoW`** (recommended) | Boss modules for the **official** BigWigs | [BigWigs](https://github.com/BigWigsMods/BigWigs) for Forever, version 433 or later |
+| `BigWigs` (older) | The 1.12 BigWigs ported to this client | Nothing else |
+
+Both the official addon and the older port use a folder called `BigWigs`. Never copy the `BigWigs` folder of this repository over the official one: `BigWigs_OctoWoW` does not work with the older port.
+
+## BigWigs_OctoWoW
+
+93 boss modules: Molten Core, Onyxia, Blackwing Lair, Zul'Gurub, AQ20, AQ40, Naxxramas, Karazhan (lower and upper), Emerald Sanctum and Timbermaw Hold, including the bosses OctoWoW added.
+
+### Installation
+1. Install the official BigWigs for Forever.
+2. On GitHub, use **Code → Download ZIP** and unzip it.
+3. Copy **only** `BigWigs_OctoWoW` into `_forever_\Interface\AddOns`, next to `BigWigs`.
+4. Restart the game completely.
+
+### How it works
+During an encounter the client tells addons when something happens, but hides what it is. The modules therefore:
+- let BigWigs display the boss's real spell name, its target, and the text of its yells and emotes;
+- recognise casts by their length, and correct the bars from them;
+- ask the game to play a sound when a given dangerous effect lands on you;
+- warn at health thresholds ("Enrage soon") without knowing the exact health.
+
+Instant boss spells cannot be recognised: their bars are estimates.
+
+### Commands
+- `/bw`: BigWigs options. OctoWoW bosses are listed with Molten Core.
+- `/bwocto`: state of the module.
+- `/bwocto log`: stop or restart the recording of fights, kept in your saved settings and used to correct the timers.
+
+### Not covered
+Trash, outdoor bosses, UBRS, Dire Maul, Black Morass, and marking players.
+
+### Optional fixes to the official BigWigs
+`patches` holds two small fixes. An update of BigWigs removes them.
+- `BigWigs-Loader.patch`: no more "BigWigs_Forever is missing" window when `BigWigs_OctoWoW` is installed.
+- `LibSpecialization.patch`: no more "Unknown group ID" Lua error.
+
+---
+
+# The older port (`BigWigs` folder)
+
+This is the 1.12 version of BigWigs (Pepo fork) ported to the modern OctoWoW Forever client.
 
 ## How it works
 
@@ -39,12 +84,14 @@ See also `BigWigs/LISEZMOI-Forever.txt` (French).
 ## Installation
 
 1. On GitHub, use **Code → Download ZIP** and unzip it.
-2. Copy `BigWigs` into `_forever_\Interface\AddOns` inside your game folder.
+2. Copy `BigWigs` into `_forever_\Interface\AddOns` inside your game folder. Do not do this if you use the official BigWigs.
 3. Restart the game completely (a `/reload` is not enough for new files).
 
 ## Credits
 
 Relar, Balake, Pepopo, Tekkub, Ammo, Rabbit, Dorann, Hosq and others — base [pepopo978/BigWigs](https://github.com/pepopo978/BigWigs), revision 30139.
+
+`BigWigs_OctoWoW` runs on the official BigWigs by the BigWigsMods team, which is not included here. Its timers and boss lists come from the 1.12 BigWigs of OctoWoW.
 
 ## Licence
 

@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-26 — BigWigs_OctoWoW 0.3.1
+
+### Added
+- `BigWigs_OctoWoW`: 93 boss modules for the official BigWigs, covering the OctoWoW raids.
+- Boss spells, yells and emotes displayed by BigWigs although the client hides them from addons.
+- Casts recognised by their length, sounds on dangerous effects, health threshold warnings.
+- Recording of fights (`/bwocto log`) to correct the timers.
+- `patches`: two optional fixes to the official BigWigs.
+
+### Changed
+- The 1.12 port in the `BigWigs` folder stays available but is no longer the recommended version.
+
+### Checked
+- Used in game on 2026-12-26 in Molten Core and Blackwing Lair. Recognised casts include Vaelastrasz's breath and Razorgore's volley.
+- In simulation only: the other raids, and Ezzel Darkbrewer in Blackwing Lair. Nefarian's phases and class calls are deduced from the order of his yells.
+
 ## 2026-12-26 — Raid marks, loot and tooltip fixes
 
 ### Fixed
