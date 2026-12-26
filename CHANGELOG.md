@@ -7,10 +7,10 @@
 - Boss spells, yells and emotes displayed by BigWigs although the client hides them from addons.
 - Casts recognised by their length, sounds on dangerous effects, health threshold warnings.
 - Recording of fights (`/bwocto log`) to correct the timers.
-- `patches`: two optional fixes to the official BigWigs.
+- The official BigWigs v433 (`BigWigs`, `BigWigs_Core`, `BigWigs_Options`, `BigWigs_Plugins`), with two changes: no missing-addon message for `BigWigs_Forever`, and no "Unknown group ID" error.
 
 ### Changed
-- The 1.12 port in the `BigWigs` folder stays available but is no longer the recommended version.
+- The repository now holds the addon actually used in game. The 1.12 port that was in the `BigWigs` folder is removed; it stays in the history (commit 3b907a3).
 
 ### Checked
 - Used in game on 2026-12-26 in Molten Core and Blackwing Lair. Recognised casts include Vaelastrasz's breath and Razorgore's volley.
