@@ -2067,8 +2067,8 @@ do
 			elseif public.currentExpansion.littleWigsBundled[zoneAddon] then
 				zoneAddon = "LittleWigs" -- Bundled LittleWigs content is stored in the main addon
 			end
-			-- OctoWoW : pas d'alerte BigWigs_Forever si BigWigs_OctoWoW est installé
-			if (zoneAddon == "BigWigs_Forever" or ({[249]=true,[309]=true,[409]=true,[469]=true,[509]=true,[531]=true,[532]=true,[533]=true})[instanceID]) and public:GetAddOnState("BigWigs_OctoWoW") ~= "MISSING" then return end
+			-- OctoWoW : avec BigWigs_OctoWoW, aucune alerte d'addon manquant (raids, donjons : LittleWigs, champs de bataille : Capping)
+			if public:GetAddOnState("BigWigs_OctoWoW") ~= "MISSING" then return end
 			if public:GetAddOnState(zoneAddon) == "MISSING" then
 				warnedThisZone[instanceID] = true
 				if isLittleWigs then

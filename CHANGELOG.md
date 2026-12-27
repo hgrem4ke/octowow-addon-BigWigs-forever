@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-27 — No more missing-addon messages in dungeons and battlegrounds
+
+### Fixed
+- "The Capping addon is missing!" in battlegrounds and "The LittleWigs addon is missing!" in dungeons no longer appear while `BigWigs_OctoWoW` is installed. Both addons are optional. Checked in simulation, not yet in game.
+
 ## 2026-12-26 — BigWigs_OctoWoW 0.3.1
 
 ### Added

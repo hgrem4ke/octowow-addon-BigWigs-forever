@@ -39,7 +39,7 @@ Instant boss spells cannot be recognised: their bars are estimates.
 
 ## Changes to the official BigWigs
 
-- `BigWigs/Loader.lua`: looks for `BigWigs_OctoWoW` instead of `BigWigs_Forever`, so it no longer reports a missing addon in the raids.
+- `BigWigs/Loader.lua`: looks for `BigWigs_OctoWoW` instead of `BigWigs_Forever`. While it is installed, no "addon is missing" message appears in raids, dungeons (LittleWigs) or battlegrounds (Capping).
 - `BigWigs/Libs/LibSpecialization/LibSpecialization.lua`: no more "Unknown group ID" Lua error.
 
 Updating BigWigs from another source removes both changes.
